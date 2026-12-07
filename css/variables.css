@@ -1,0 +1,28 @@
+/* Variables globales : couleurs, typographie, espacements */
+:root {
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-ink: #1d2422;
+  --color-muted: #5f6b67;
+  --color-primary: #1f3a34;      /* vert forêt */
+  --color-primary-soft: #e6ece9;
+  --color-accent: #b8894f;       /* laiton */
+  --color-accent-soft: #f3e9db;
+  --color-border: #e7e1d7;
+  --color-error: #b23a3a;
+  --color-success: #2e7d5b;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px rgba(29, 36, 34, 0.08);
+  --shadow-lg: 0 20px 50px rgba(29, 36, 34, 0.14);
+
+  --container: 1180px;
+  --header-h: 76px;
+  --space-section: clamp(64px, 9vw, 120px);
+  --transition: 0.3s ease;
+}
