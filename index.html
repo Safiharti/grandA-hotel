@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grand A · Hôtel &amp; Maison d'hôtes</title>
-  <meta name="description" content="Hôtel Grand A et sa maison d'hôtes : chambres élégantes, table de saison et accueil chaleureux. Réservez votre séjour.">
+  <title>Grand A · Hôtels &amp; Maisons d'hôtes</title>
+  <meta name="description" content="Grand A, collection d'hôtels et de maisons d'hôtes à Antananarivo, Nosy Be, Antsirabe, Sainte-Marie et Andasibe. Réservez votre séjour en direct.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,16 +22,17 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#/" class="logo" aria-label="Grand A, accueil">
-        <img class="logo-img" src="assets/favicon.svg" alt="">
-        <span class="logo-text">Grand A<small>Hôtel &amp; Maison d'hôtes</small></span>
+        <img class="logo-img" src="assets/logo.svg" alt="">
+        <span class="logo-text">Grand A<small>Hôtels &amp; Maisons d'hôtes</small></span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
         <a href="#/" data-link="/">Accueil</a>
+        <a href="#/etablissements" data-link="/etablissements">Nos adresses</a>
         <a href="#/chambres" data-link="/chambres">Chambres</a>
-        <a href="#/maison-d-hotes" data-link="/maison-d-hotes">Maison d'hôtes</a>
+        <a href="#/maisons-d-hotes" data-link="/maisons-d-hotes">Maisons d'hôtes</a>
         <a href="#/galerie" data-link="/galerie">Galerie</a>
         <a href="#/contact" data-link="/contact" class="btn btn-small">Réserver</a>
       </nav>
@@ -44,15 +45,15 @@
     <div class="container footer-grid">
       <div>
         <p class="footer-brand">Grand A</p>
-        <p>Hôtel &amp; Maison d'hôtes<br>12 chemin des Jacarandas</p>
+        <p>Collection d'hôtels &amp; de maisons d'hôtes<br>Antananarivo · Nosy Be · Antsirabe · Sainte-Marie · Andasibe</p>
+      </div>
+      <div>
+        <p class="footer-title">Nos adresses</p>
+        <p class="footer-links" id="footerProperties"></p>
       </div>
       <div>
         <p class="footer-title">Contact</p>
-        <p><a href="tel:+261340000000">+261 34 00 000 00</a><br><a href="mailto:bonjour@grand-a.example">bonjour@grand-a.example</a></p>
-      </div>
-      <div>
-        <p class="footer-title">Navigation</p>
-        <p><a href="#/chambres">Chambres</a> · <a href="#/maison-d-hotes">Maison d'hôtes</a> · <a href="#/galerie">Galerie</a> · <a href="#/contact">Contact</a></p>
+        <p><a href="tel:+261340000000">+261 34 00 000 00</a><br><a href="mailto:bonjour@grand-a.example">bonjour@grand-a.example</a><br><a href="#/contact">Demander une réservation</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -65,6 +66,8 @@
   <script src="js/data.js"></script>
   <script src="js/components.js"></script>
   <script src="js/views/home.js"></script>
+  <script src="js/views/properties.js"></script>
+  <script src="js/views/property.js"></script>
   <script src="js/views/rooms.js"></script>
   <script src="js/views/guesthouse.js"></script>
   <script src="js/views/gallery.js"></script>

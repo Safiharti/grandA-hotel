@@ -1,67 +1,49 @@
-/* Vue : Galerie avec lightbox (clavier : ← → Échap) */
+/* Vue : galerie de toute la collection, filtrable par établissement, avec lightbox */
 window.GA = window.GA || {};
 GA.views = GA.views || {};
 
 GA.views.gallery = {
   title: "Galerie",
-  render: function () {
-    return (
-      '<section class="page-hero"><div class="container">' +
-        '<span class="eyebrow">En images</span>' +
-        '<h1>Galerie</h1>' +
-        '<p>Un aperçu des lieux, de la piscine au potager. Cliquez sur une photo pour l\'agrandir.</p>' +
-      '</div></section>' +
-      '<section class="section"><div class="container">' +
-        '<div class="gallery">' +
-          GA.data.gallery.map(function (g, i) {
-            return '<button class="gallery-item reveal" data-index="' + i + '" aria-label="Agrandir : ' + g.caption + '">' +
-              '<img src="' + GA.img(g.id, 800) + '" alt="' + g.caption + '" loading="lazy"><span>' + g.caption + '</span></button>';
-          }).join("") +
-        '</div>' +
-      '</div></section>' +
-      '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">' +
-        '<button class="lightbox-btn lightbox-close" aria-label="Fermer">✕</button>' +
-        '<button class="lightbox-btn lightbox-prev" aria-label="Photo précédente">‹</button>' +
-        '<figure><img src="" alt=""><figcaption class="lightbox-caption"></figcaption></figure>' +
-        '<button class="lightbox-btn lightbox-next" aria-label="Photo suivante">›</button>' +
-      '</div>'
-    );
+  render() {
+    return `
+      <section class="page-hero"><div class="container">
+        <span class="eyebrow">En images</span>
+        <h1>Galerie</h1>
+        <p>Un aperçu de nos adresses, des lagons de Nosy Be à la forêt d'Andasibe. Cliquez sur une photo pour l'agrandir.</p>
+      </div></section>
+      <section class="section"><div class="container">
+        <div class="filters" role="group" aria-label="Filtrer par établissement">
+          <button class="filter-btn is-active" data-prop="all">Toutes</button>
+          ${GA.data.properties.map((p) => `<button class="filter-btn" data-prop="${p.id}">${p.name}</button>`).join("")}
+        </div>
+        <div class="gallery" id="galleryGrid"></div>
+      </div></section>
+      ${GA.components.lightboxMarkup()}`;
   },
 
-  mount: function (root) {
-    var items = GA.data.gallery;
-    var box = root.querySelector("#lightbox");
-    var img = box.querySelector("img");
-    var cap = box.querySelector("figcaption");
-    var current = 0;
+  mount(root) {
+    const grid = root.querySelector("#galleryGrid");
+    const btns = root.querySelectorAll("[data-prop]");
+    let items = [];
+    const lb = GA.lightbox(root, () => items);
 
-    function open(i) {
-      current = (i + items.length) % items.length;
-      img.src = GA.img(items[current].id, 1600);
-      img.alt = items[current].caption;
-      cap.textContent = items[current].caption;
-      box.classList.add("is-open");
-      box.querySelector(".lightbox-close").focus();
+    function show(filter) {
+      items = GA.data.properties
+        .filter((p) => filter === "all" || p.id === filter)
+        .flatMap((p) => p.gallery.map((id) => ({ id, caption: `${p.name} · ${p.city}` })));
+      grid.innerHTML = items.map((g, i) => `
+        <button class="gallery-item reveal" data-index="${i}" aria-label="Agrandir : ${g.caption}">
+          <img src="${GA.img(g.id, 800)}" alt="${g.caption}" loading="lazy"><span>${g.caption}</span>
+        </button>`).join("");
+      grid.querySelectorAll(".gallery-item").forEach((b) => b.addEventListener("click", () => lb.open(+b.dataset.index)));
+      GA.app.observeReveal(grid);
     }
-    function close() { box.classList.remove("is-open"); }
 
-    root.querySelectorAll(".gallery-item").forEach(function (btn) {
-      btn.addEventListener("click", function () { open(+btn.getAttribute("data-index")); });
-    });
-    box.querySelector(".lightbox-close").addEventListener("click", close);
-    box.querySelector(".lightbox-prev").addEventListener("click", function () { open(current - 1); });
-    box.querySelector(".lightbox-next").addEventListener("click", function () { open(current + 1); });
-    box.addEventListener("click", function (e) { if (e.target === box) close(); });
-
-    function onKey(e) {
-      if (!box.classList.contains("is-open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") open(current + 1);
-      if (e.key === "ArrowLeft") open(current - 1);
-    }
-    document.addEventListener("keydown", onKey);
-
-    // Nettoyage quand on quitte la page
-    return function () { document.removeEventListener("keydown", onKey); };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.classList.toggle("is-active", x === b));
+      show(b.dataset.prop);
+    }));
+    show("all");
+    return lb.destroy;
   }
 };

@@ -1,42 +1,61 @@
-/* Routeur SPA basé sur le hash (#/page).
+/* Routeur SPA basé sur le hash (#/page, #/etablissement/mon-hotel?x=y).
    Fonctionne sur tout hébergement statique et en ouvrant index.html directement. */
 window.GA = window.GA || {};
 
 GA.router = (function () {
-  var routes = {};
-  var cleanup = null;
+  const routes = [];
+  let cleanup = null;
 
-  function parse() {
-    var hash = location.hash.replace(/^#/, "") || "/";
-    var parts = hash.split("?");
-    var params = {};
-    if (parts[1]) {
-      parts[1].split("&").forEach(function (pair) {
-        var kv = pair.split("=");
-        params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
-      });
+  function parseQuery(qs) {
+    const params = {};
+    if (!qs) return params;
+    qs.split("&").forEach((pair) => {
+      const [k, v = ""] = pair.split("=");
+      if (k) params[decodeURIComponent(k)] = decodeURIComponent(v);
+    });
+    return params;
+  }
+
+  function match(path) {
+    for (const r of routes) {
+      const m = path.match(r.regex);
+      if (m) {
+        const params = {};
+        r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
+        return { view: r.view, params };
+      }
     }
-    return { path: parts[0], params: params };
+    return null;
   }
 
   function resolve() {
-    var r = parse();
-    var view = routes[r.path] || GA.views.notfound;
-    var root = document.getElementById("app");
+    const hash = location.hash.replace(/^#/, "") || "/";
+    const [path, qs] = hash.split("?");
+    const found = match(path);
+    const view = found ? found.view : GA.views.notfound;
+    const params = Object.assign(parseQuery(qs), found ? found.params : {});
+    const root = document.getElementById("app");
 
     if (typeof cleanup === "function") cleanup();
     cleanup = null;
 
-    root.innerHTML = view.render(r.params);
-    document.title = view.title + " · Grand A Hôtel & Maison d'hôtes";
-    if (view.mount) cleanup = view.mount(root, r.params);
+    root.innerHTML = view.render(params);
+    const title = typeof view.title === "function" ? view.title(params) : view.title;
+    document.title = `${title} · Grand A Hôtels & Maisons d'hôtes`;
+    if (view.mount) cleanup = view.mount(root, params);
 
-    GA.app.onRouteChange(r.path, view);
+    GA.app.onRouteChange(path, view, params);
   }
 
   return {
-    add: function (path, view) { routes[path] = view; return this; },
-    start: function () {
+    // Exemple : add("/etablissement/:id", vue)
+    add(pattern, view) {
+      const keys = [];
+      const regex = new RegExp("^" + pattern.replace(/:([a-z]+)/gi, (_, k) => { keys.push(k); return "([^/]+)"; }) + "/?$");
+      routes.push({ regex, keys, view });
+      return this;
+    },
+    start() {
       window.addEventListener("hashchange", resolve);
       resolve();
     }

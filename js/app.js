@@ -2,11 +2,11 @@
 window.GA = window.GA || {};
 
 GA.app = (function () {
-  var header = document.getElementById("siteHeader");
-  var toggle = document.getElementById("navToggle");
-  var nav = document.getElementById("mainNav");
-  var observer = null;
-  var isHeroPage = false;
+  const header = document.getElementById("siteHeader");
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("mainNav");
+  let observer = null;
+  let isHeroPage = false;
 
   function updateHeader() {
     header.classList.toggle("is-solid", window.scrollY > 40);
@@ -20,30 +20,33 @@ GA.app = (function () {
   }
 
   function observeReveal(scope) {
-    var els = (scope || document).querySelectorAll(".reveal:not(.is-visible)");
+    const els = (scope || document).querySelectorAll(".reveal:not(.is-visible)");
     if (!("IntersectionObserver" in window)) {
-      els.forEach(function (el) { el.classList.add("is-visible"); });
+      els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
     if (!observer) {
-      observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     }
-    els.forEach(function (el) { observer.observe(el); });
+    els.forEach((el) => observer.observe(el));
   }
 
-  function onRouteChange(path, view) {
-    isHeroPage = !!view.heroPage;
+  function onRouteChange(path) {
+    const app = document.getElementById("app");
+    // En-tête transparent seulement si la page commence par un grand visuel
+    isHeroPage = !!app.querySelector(".hero, .property-hero");
     closeMenu();
     window.scrollTo(0, 0);
     updateHeader();
-    observeReveal(document.getElementById("app"));
+    observeReveal(app);
 
-    nav.querySelectorAll("[data-link]").forEach(function (a) {
-      var active = a.getAttribute("data-link") === path;
+    nav.querySelectorAll("[data-link]").forEach((a) => {
+      const link = a.getAttribute("data-link");
+      const active = link === path || (link === "/etablissements" && path.indexOf("/etablissement/") === 0);
       a.classList.toggle("is-active", active);
       if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -51,9 +54,11 @@ GA.app = (function () {
 
   function init() {
     document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("footerProperties").innerHTML = GA.data.properties
+      .map((p) => `<a href="#/etablissement/${p.id}">${p.name}</a>`).join("<br>");
 
-    toggle.addEventListener("click", function () {
-      var open = document.body.classList.toggle("nav-open");
+    toggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", String(open));
       document.body.style.overflow = open ? "hidden" : "";
     });
@@ -61,14 +66,17 @@ GA.app = (function () {
 
     GA.router
       .add("/", GA.views.home)
+      .add("/etablissements", GA.views.properties)
+      .add("/etablissement/:id", GA.views.property)
       .add("/chambres", GA.views.rooms)
-      .add("/maison-d-hotes", GA.views.guesthouse)
+      .add("/maisons-d-hotes", GA.views.guesthouse)
+      .add("/maison-d-hotes", GA.views.guesthouse) // ancien lien conservé
       .add("/galerie", GA.views.gallery)
       .add("/contact", GA.views.contact)
       .start();
   }
 
-  return { init: init, observeReveal: observeReveal, onRouteChange: onRouteChange };
+  return { init, observeReveal, onRouteChange };
 })();
 
 GA.app.init();
