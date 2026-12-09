@@ -42,7 +42,7 @@ GA.views.contact = {
           </form>
         </div>
         <aside class="contact-info reveal">
-          <div class="info-item"><div class="info-icon">📞</div><div><strong>Centrale de réservation</strong><p><a href="tel:+261340000000">+261 34 00 000 00</a></p></div></div>
+          <div class="info-item"><div class="info-icon">📞</div><div><strong>Centrale de réservation</strong><p><a href="tel:+261341155392">+261 34 11 553 92</a></p></div></div>
           <div class="info-item"><div class="info-icon">✉️</div><div><strong>E-mail</strong><p><a href="mailto:bonjour@grand-a.example">bonjour@grand-a.example</a></p></div></div>
           <div class="info-item"><div class="info-icon">🕒</div><div><strong>Horaires</strong><p>Tous les jours, 7 h – 22 h</p></div></div>
           <div class="info-item"><div class="info-icon">🗺️</div><div><strong>Circuits sur mesure</strong><p>Combinez plusieurs adresses : nous organisons les transferts entre elles.</p></div></div>
