@@ -1,0 +1,47 @@
+/* Mentions "site de démonstration" (bandeau du haut + badge flottant).
+   Pour les retirer : supprimez ce fichier, js/demo.js et les deux blocs marqués dans index.html. */
+:root { --demo-h: 40px; }
+body.demo-closed { --demo-h: 0px; }
+body { padding-top: var(--demo-h); }
+
+.demo-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 110; height: var(--demo-h);
+  display: flex; align-items: center; justify-content: center; padding: 0 48px;
+  background: var(--color-ink, #1c2422); color: #fff; font-size: 0.86rem; text-align: center; overflow: hidden;
+}
+.demo-banner p { color: rgba(255,255,255,0.85); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-banner strong { color: #fff; }
+.demo-banner a { color: var(--color-accent-soft, #f3e6cf); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-left: 8px; }
+.demo-close {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.18);
+  color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.demo-close:hover { background: rgba(255,255,255,0.32); }
+.demo-closed .demo-banner { display: none; }
+.nav-open .demo-badge { display: none; }
+.demo-short { display: none; }
+
+/* L'en-tête et les éléments collants se décalent sous le bandeau */
+.site-header { top: var(--demo-h); }
+.subnav { top: calc(var(--header-h) + var(--demo-h)); }
+.booking-card { top: calc(var(--header-h) + var(--demo-h) + 80px); }
+
+.demo-badge {
+  position: fixed; right: 20px; bottom: 20px; z-index: 120;
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
+  background: var(--color-primary); color: #fff; border-radius: 999px; font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25); transition: transform 0.2s ease;
+}
+.demo-badge:hover { transform: translateY(-3px); }
+.demo-badge-dot { width: 9px; height: 9px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 4px rgba(37,211,102,0.25); }
+
+@media (max-width: 760px) {
+  .demo-long { display: none; }
+  .demo-short { display: inline; }
+  .demo-banner { font-size: 0.8rem; padding: 0 44px 0 12px; }
+  .demo-badge { right: 12px; bottom: 12px; padding: 8px 14px; font-size: 0.8rem; }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .demo-detail { display: none; }
+}

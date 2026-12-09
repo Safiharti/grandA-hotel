@@ -77,6 +77,7 @@
   .main-nav a, .is-solid .main-nav a:not(.btn) { color: var(--color-ink) !important; font-size: 1.4rem; }
   .main-nav .btn { color: #fff !important; }
   .nav-open .main-nav { opacity: 1; visibility: visible; }
+  .nav-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav-open .logo { color: var(--color-ink); }
   .nav-open .nav-toggle span { background: var(--color-ink); }
   .grid-2 { grid-template-columns: 1fr; }

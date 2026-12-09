@@ -150,7 +150,7 @@ GA.views.property = {
     root.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       const target = root.querySelector(a.getAttribute("href"));
-      const offset = 140;
+      const offset = 140 + (document.getElementById("demoBanner") && !document.body.classList.contains("demo-closed") ? 40 : 0);
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
     }));
 
