@@ -205,3 +205,16 @@
   .privatise, .privatise-wide { grid-template-columns: 1fr; padding: 24px; }
   .privatise-houses a { flex-direction: column; gap: 2px; }
 }
+
+/* Pages légales */
+.legal { max-width: 760px; }
+.legal-updated { font-size: 0.9rem; color: var(--color-muted, #6b7370); margin-bottom: 20px; }
+.legal-notice { padding: 16px 20px; border-radius: 12px; background: var(--color-primary-soft); border-left: 4px solid var(--color-primary); margin-bottom: 12px; }
+.legal h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 40px 0 12px; }
+.legal p, .legal li { line-height: 1.75; }
+.legal p + p { margin-top: 12px; }
+.legal ul { padding-left: 20px; margin: 12px 0; list-style: disc; }
+.legal a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.1); }
+.form-note { font-size: 0.85rem; color: var(--color-muted, #6b7370); margin: 4px 0 16px; }
+.form-note a { color: var(--color-primary); text-decoration: underline; }

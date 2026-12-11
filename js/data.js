@@ -3,6 +3,9 @@
    Les vues lisent uniquement ce fichier : aucun autre changement n'est nécessaire. */
 window.GA = window.GA || {};
 
+/* Prix en ariary (Ar), saisis sans espaces : 425000 s'affiche « 425 000 Ar ». */
+GA.money = (n) => Math.round(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0\s]/g, "\u00a0") + "\u00a0Ar";
+
 GA.img = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 GA.amenityIcons = {
@@ -42,16 +45,16 @@ GA.data = {
       highlights: ["Jardin de 2 ha avec piscine chauffée", "Spa de 400 m² avec hammam", "Restaurant L'Orangerie, cuisine de saison", "Navette aéroport offerte"],
       amenities: ["Wi-Fi gratuit", "Piscine", "Spa", "Restaurant", "Bar", "Parking gratuit", "Navette aéroport", "Climatisation", "Salle de sport", "Jardin", "Room service", "Salle de réunion", "Réception 24h/24", "Blanchisserie"],
       rooms: [
-        { id: "chambre-jardin", name: "Chambre Jardin", size: 24, guests: 2, bed: "Lit queen size", view: "Jardin", price: 85, image: "1590490360182-c33d57733427",
+        { id: "chambre-jardin", name: "Chambre Jardin", size: 24, guests: 2, bed: "Lit queen size", view: "Jardin", price: 425000, image: "1590490360182-c33d57733427",
           description: "Une chambre lumineuse ouverte sur le jardin tropical, idéale pour un séjour au calme.",
           features: ["Terrasse privée", "Douche à l'italienne", "Machine à café", "Climatisation"] },
-        { id: "chambre-deluxe", name: "Chambre Deluxe", size: 30, guests: 2, bed: "Lit king size", view: "Piscine", price: 110, image: "1611892440504-42a792e24d32",
+        { id: "chambre-deluxe", name: "Chambre Deluxe", size: 30, guests: 2, bed: "Lit king size", view: "Piscine", price: 550000, image: "1611892440504-42a792e24d32",
           description: "Matières naturelles, literie haut de gamme et coin bureau pour les voyageurs d'affaires.",
           features: ["Bureau", "Baignoire et douche", "Minibar", "Peignoirs et chaussons"] },
-        { id: "chambre-famille", name: "Chambre Famille", size: 40, guests: 4, bed: "1 lit double + 2 simples", view: "Jardin", price: 135, image: "1631049307264-da0ec9d70304",
+        { id: "chambre-famille", name: "Chambre Famille", size: 40, guests: 4, bed: "1 lit double + 2 simples", view: "Jardin", price: 675000, image: "1631049307264-da0ec9d70304",
           description: "Deux espaces communicants pour partager le séjour tout en gardant chacun son intimité.",
           features: ["2 espaces communicants", "Lit bébé sur demande", "Console de jeux", "Réfrigérateur"] },
-        { id: "suite-prestige", name: "Suite Prestige", size: 48, guests: 3, bed: "Lit king size", view: "Jardin et piscine", price: 160, image: "1582719478250-c89cae4dc85b",
+        { id: "suite-prestige", name: "Suite Prestige", size: 48, guests: 3, bed: "Lit king size", view: "Jardin et piscine", price: 800000, image: "1582719478250-c89cae4dc85b",
           description: "Salon privé, baignoire îlot et terrasse avec vue : notre suite la plus raffinée.",
           features: ["Salon séparé", "Baignoire îlot", "Accès spa illimité", "Champagne à l'arrivée"] }
       ],
@@ -84,17 +87,17 @@ GA.data = {
       highlights: ["Seulement 3 chambres", "Dîner d'hôtes avec les produits du potager", "Accès à la piscine et au spa de l'hôtel", "Ateliers cuisine le samedi"],
       amenities: ["Wi-Fi gratuit", "Petit-déjeuner inclus", "Table d'hôtes", "Jardin", "Parking gratuit", "Bibliothèque", "Piscine", "Spa", "Terrasse"],
       rooms: [
-        { id: "chambre-bougainvillier", name: "Chambre Bougainvillier", size: 20, guests: 2, bed: "Lit double", view: "Cour fleurie", price: 65, image: "1505693416388-ac5ce068fe85",
+        { id: "chambre-bougainvillier", name: "Chambre Bougainvillier", size: 20, guests: 2, bed: "Lit double", view: "Cour fleurie", price: 325000, image: "1505693416388-ac5ce068fe85",
           description: "Une chambre au charme d'antan avec parquet, meubles chinés et salle d'eau en zellige.",
           features: ["Petit-déjeuner inclus", "Salle d'eau privée", "Ventilateur de plafond", "Bureau ancien"] },
-        { id: "chambre-vanille", name: "Chambre Vanille", size: 18, guests: 2, bed: "Lit double", view: "Potager", price: 60, image: "1522771739844-6a9f6d5f14af",
+        { id: "chambre-vanille", name: "Chambre Vanille", size: 18, guests: 2, bed: "Lit double", view: "Potager", price: 300000, image: "1522771739844-6a9f6d5f14af",
           description: "Douce et chaleureuse, elle donne sur le potager et reçoit le soleil du matin.",
           features: ["Petit-déjeuner inclus", "Salle d'eau privée", "Moustiquaire", "Thé et infusions"] },
-        { id: "chambre-frangipanier", name: "Chambre Frangipanier", size: 26, guests: 3, bed: "Lit double + 1 simple", view: "Jardin", price: 75, image: "1615874959474-d609969a20ed",
+        { id: "chambre-frangipanier", name: "Chambre Frangipanier", size: 26, guests: 3, bed: "Lit double + 1 simple", view: "Jardin", price: 375000, image: "1615874959474-d609969a20ed",
           description: "La plus grande chambre de la maison, avec un coin lecture et un balcon sur le jardin.",
           features: ["Petit-déjeuner inclus", "Balcon", "Coin lecture", "Baignoire"] }
       ],
-      privatisation: { price: 190, guests: 7, minNights: 2,
+      privatisation: { price: 950000, guests: 7, minNights: 2,
         text: "Les 3 chambres, le salon, la bibliothèque et le jardin rien que pour vous. Idéal pour une famille, une bande d'amis ou une petite fête.",
         includes: ["Les 3 chambres (7 personnes)", "Petit-déjeuner inclus pour tous", "Dîner d'hôtes privé sur demande", "Accès à la piscine et au spa de l'hôtel"] },
       policies: { checkin: "De 15 h à 20 h", checkout: "Jusqu'à 11 h", cancellation: "Annulation gratuite jusqu'à 7 jours avant l'arrivée", children: "Dès 6 ans", pets: "Non acceptés", payment: "Espèces, Mobile Money, carte à l'hôtel voisin" },
@@ -126,16 +129,16 @@ GA.data = {
       highlights: ["Plage privée de 300 m", "Piscine à débordement face au couchant", "Centre de plongée PADI", "Excursions vers Nosy Tanikely et Nosy Iranja"],
       amenities: ["Wi-Fi gratuit", "Piscine à débordement", "Plage privée", "Restaurant", "Bar", "Spa", "Plongée", "Kayaks", "Navette aéroport", "Climatisation", "Room service", "Espace enfants", "Réception 24h/24"],
       rooms: [
-        { id: "chambre-vue-mer", name: "Chambre Vue Mer", size: 28, guests: 2, bed: "Lit king size", view: "Océan", price: 140, image: "1501117716987-c8c394bb29df",
+        { id: "chambre-vue-mer", name: "Chambre Vue Mer", size: 28, guests: 2, bed: "Lit king size", view: "Océan", price: 700000, image: "1501117716987-c8c394bb29df",
           description: "De grandes baies vitrées sur l'océan et un balcon pour les couchers de soleil.",
           features: ["Balcon vue mer", "Douche pluie", "Minibar", "Climatisation"] },
-        { id: "bungalow-plage", name: "Bungalow Plage", size: 35, guests: 3, bed: "Lit king size + canapé-lit", view: "Plage", price: 190, image: "1499793983690-e29da59ef1c2",
+        { id: "bungalow-plage", name: "Bungalow Plage", size: 35, guests: 3, bed: "Lit king size + canapé-lit", view: "Plage", price: 950000, image: "1499793983690-e29da59ef1c2",
           description: "Un bungalow en bois et toit de raphia, à quelques pas du sable, avec hamac et douche extérieure.",
           features: ["Accès direct plage", "Douche extérieure", "Hamac", "Terrasse privée"] },
-        { id: "suite-lagon", name: "Suite Lagon", size: 55, guests: 2, bed: "Lit king size", view: "Lagon panoramique", price: 260, image: "1602002418082-a4443e081dd1",
+        { id: "suite-lagon", name: "Suite Lagon", size: 55, guests: 2, bed: "Lit king size", view: "Lagon panoramique", price: 1300000, image: "1602002418082-a4443e081dd1",
           description: "Une suite circulaire vitrée sur trois côtés, avec bain à remous et vue à 180° sur le lagon.",
           features: ["Vue à 180°", "Bain à remous", "Majordome", "Petit-déjeuner en suite"] },
-        { id: "villa-piscine", name: "Villa Piscine", size: 120, guests: 6, bed: "3 chambres king size", view: "Océan", price: 480, image: "1613490493576-7fde63acd811",
+        { id: "villa-piscine", name: "Villa Piscine", size: 120, guests: 6, bed: "3 chambres king size", view: "Océan", price: 2400000, image: "1613490493576-7fde63acd811",
           description: "Trois chambres, une piscine privée et une cuisine équipée : la liberté d'une maison avec les services d'un hôtel.",
           features: ["Piscine privée", "Cuisine équipée", "3 salles de bain", "Chef sur demande"] }
       ],
@@ -168,17 +171,17 @@ GA.data = {
       highlights: ["Vue panoramique sur les volcans", "Cheminée dans chaque chambre", "Randonnées et VTT guidés", "Bain nordique au coucher du soleil"],
       amenities: ["Wi-Fi gratuit", "Restaurant", "Bar", "Cheminée", "Randonnées guidées", "Vélos", "Parking gratuit", "Terrasse", "Spa", "Bibliothèque"],
       rooms: [
-        { id: "chambre-panorama", name: "Chambre Panorama", size: 26, guests: 2, bed: "Lit queen size", view: "Montagnes", price: 95, image: "1596394516093-501ba68a0ba6",
+        { id: "chambre-panorama", name: "Chambre Panorama", size: 26, guests: 2, bed: "Lit queen size", view: "Montagnes", price: 475000, image: "1596394516093-501ba68a0ba6",
           description: "Une chambre en bois clair avec terrasse suspendue au-dessus de la vallée.",
           features: ["Terrasse panoramique", "Cheminée", "Couette en duvet", "Thé et café"] },
-        { id: "chalet-famille", name: "Chalet Famille", size: 45, guests: 4, bed: "1 lit double + 2 simples", view: "Rizières", price: 140, image: "1595576508898-0ad5c879a061",
+        { id: "chalet-famille", name: "Chalet Famille", size: 45, guests: 4, bed: "1 lit double + 2 simples", view: "Rizières", price: 700000, image: "1595576508898-0ad5c879a061",
           description: "Un chalet indépendant avec deux chambres, idéal pour les familles et les amis.",
           features: ["Chalet indépendant", "Cheminée", "Coin salon", "Jeux de société"] },
-        { id: "suite-volcan", name: "Suite Volcan", size: 60, guests: 2, bed: "Lit king size", view: "Lac et volcans", price: 185, image: "1578683010236-d716f9a3f461",
+        { id: "suite-volcan", name: "Suite Volcan", size: 60, guests: 2, bed: "Lit king size", view: "Lac et volcans", price: 925000, image: "1578683010236-d716f9a3f461",
           description: "Une suite contemporaine vitrée, avec baignoire face au lac et salon au coin du feu.",
           features: ["Baignoire panoramique", "Salon avec cheminée", "Bain nordique privé", "Dîner en suite"] }
       ],
-      policies: { checkin: "À partir de 14 h", checkout: "Jusqu'à 11 h", cancellation: "Annulation gratuite jusqu'à 72 h avant l'arrivée", children: "Bienvenus", pets: "Acceptés sur demande (15 € / nuit)", payment: "Carte bancaire, espèces, Mobile Money" },
+      policies: { checkin: "À partir de 14 h", checkout: "Jusqu'à 11 h", cancellation: "Annulation gratuite jusqu'à 72 h avant l'arrivée", children: "Bienvenus", pets: "Acceptés sur demande (75 000 Ar / nuit)", payment: "Carte bancaire, espèces, Mobile Money" },
       nearby: [
         { name: "Lac Tritriva", distance: "18 km" }, { name: "Lac Andraikiba", distance: "7 km" },
         { name: "Thermes d'Antsirabe", distance: "6 km" }, { name: "Centre-ville d'Antsirabe", distance: "5 km" }
@@ -206,17 +209,17 @@ GA.data = {
       highlights: ["3 chambres seulement", "Plage à 2 minutes à pied", "Observation des baleines (juillet-septembre)", "Cuisine créole maison"],
       amenities: ["Wi-Fi gratuit", "Petit-déjeuner inclus", "Piscine", "Table d'hôtes", "Jardin", "Kayaks", "Vélos", "Terrasse"],
       rooms: [
-        { id: "case-ravinala", name: "Case Ravinala", size: 22, guests: 2, bed: "Lit queen size", view: "Piscine", price: 70, image: "1559599238-308793637427",
+        { id: "case-ravinala", name: "Case Ravinala", size: 22, guests: 2, bed: "Lit queen size", view: "Piscine", price: 350000, image: "1559599238-308793637427",
           description: "Une case élégante en bois tropical, avec varangue privée et vue sur la piscine.",
           features: ["Petit-déjeuner inclus", "Varangue privée", "Moustiquaire", "Ventilateur"] },
-        { id: "chambre-lagon", name: "Chambre Lagon", size: 25, guests: 2, bed: "Lit king size", view: "Mer", price: 85, image: "1512918728675-ed5a9ecdebfd",
+        { id: "chambre-lagon", name: "Chambre Lagon", size: 25, guests: 2, bed: "Lit king size", view: "Mer", price: 425000, image: "1512918728675-ed5a9ecdebfd",
           description: "À l'étage, une chambre claire qui offre une vue dégagée sur la baie.",
           features: ["Petit-déjeuner inclus", "Vue mer", "Climatisation", "Salle de bain en pierre"] },
-        { id: "suite-varangue", name: "Suite Varangue", size: 38, guests: 4, bed: "1 lit king size + 2 simples", view: "Jardin", price: 110, image: "1586023492125-27b2c045efd7",
+        { id: "suite-varangue", name: "Suite Varangue", size: 38, guests: 4, bed: "1 lit king size + 2 simples", view: "Jardin", price: 550000, image: "1586023492125-27b2c045efd7",
           description: "Deux chambres et une grande varangue pour les familles en quête de calme.",
           features: ["Petit-déjeuner inclus", "2 chambres", "Grande varangue", "Kitchenette"] }
       ],
-      privatisation: { price: 250, guests: 8, minNights: 3,
+      privatisation: { price: 1250000, guests: 8, minNights: 3,
         text: "Toute la villa, sa piscine et son jardin de ravinalas pour votre groupe, avec Hery et Anne aux petits soins.",
         includes: ["Les 3 chambres et la suite (8 personnes)", "Petit-déjeuner inclus pour tous", "Piscine et jardin privatisés", "Sortie baleines privée sur demande (juillet-septembre)"] },
       policies: { checkin: "À partir de 13 h", checkout: "Jusqu'à 11 h", cancellation: "Annulation gratuite jusqu'à 10 jours avant l'arrivée", children: "Bienvenus", pets: "Non acceptés", payment: "Espèces, Mobile Money, virement" },
@@ -247,14 +250,14 @@ GA.data = {
       highlights: ["À 500 m du parc national", "Guides naturalistes certifiés", "Visites nocturnes", "Dîner d'hôtes au coin du feu"],
       amenities: ["Wi-Fi gratuit", "Petit-déjeuner inclus", "Table d'hôtes", "Randonnées guidées", "Cheminée", "Parking gratuit", "Jardin", "Bibliothèque"],
       rooms: [
-        { id: "chambre-canopee", name: "Chambre Canopée", size: 20, guests: 2, bed: "Lit double", view: "Forêt", price: 55, image: "1576354302919-96748cb8299e",
+        { id: "chambre-canopee", name: "Chambre Canopée", size: 20, guests: 2, bed: "Lit double", view: "Forêt", price: 275000, image: "1576354302919-96748cb8299e",
           description: "Une chambre à l'étage, dans les arbres, avec grande fenêtre sur la forêt.",
           features: ["Petit-déjeuner inclus", "Vue forêt", "Couette en duvet", "Salle d'eau privée"] },
-        { id: "cabane-indri", name: "Cabane Indri", size: 28, guests: 3, bed: "Lit double + 1 simple", view: "Vallée", price: 70, image: "1590073242678-70ee3fc28e8e",
+        { id: "cabane-indri", name: "Cabane Indri", size: 28, guests: 3, bed: "Lit double + 1 simple", view: "Vallée", price: 350000, image: "1590073242678-70ee3fc28e8e",
           description: "Une cabane indépendante dans le jardin, avec terrasse pour écouter la forêt.",
           features: ["Petit-déjeuner inclus", "Cabane indépendante", "Terrasse", "Poêle à bois"] }
       ],
-      privatisation: { price: 120, guests: 5, minNights: 2,
+      privatisation: { price: 600000, guests: 5, minNights: 2,
         text: "La maison et sa cabane rien que pour vous, au bord de la forêt. Parfait pour une famille ou un petit groupe de naturalistes.",
         includes: ["La chambre et la cabane (5 personnes)", "Petit-déjeuner inclus pour tous", "Guide naturaliste dédié sur demande", "Dîner au coin du feu"] },
       policies: { checkin: "À partir de 14 h", checkout: "Jusqu'à 10 h", cancellation: "Annulation gratuite jusqu'à 7 jours avant l'arrivée", children: "Bienvenus", pets: "Non acceptés (proximité du parc)", payment: "Espèces, Mobile Money" },

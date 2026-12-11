@@ -25,7 +25,7 @@ GA.components = {
           <h3><a href="#/etablissement/${p.id}">${p.name}</a></h3>
           <p>${p.tagline}</p>
           <div class="property-card-foot">
-            <span class="price"><small>dès</small> ${GA.q.priceFrom(p)} € <small>/ nuit</small></span>
+            <span class="price"><small>dès</small> ${GA.money(GA.q.priceFrom(p))} <small>/ nuit</small></span>
             <span class="rating-pill">★ ${p.rating.toFixed(1)}</span>
           </div>
           <a href="#/etablissement/${p.id}" class="btn btn-outline btn-block">Découvrir</a>
@@ -48,7 +48,7 @@ GA.components = {
           <p>${room.description}</p>
           <ul class="feature-tags">${room.features.map((f) => `<li>${f}</li>`).join("")}</ul>
           <div class="room-card-foot">
-            <span class="price">${room.price} € <small>/ nuit</small></span>
+            <span class="price">${GA.money(room.price)} <small>/ nuit</small></span>
             <a class="link-arrow" href="#/contact?etablissement=${p.id}&chambre=${room.id}">Réserver →</a>
           </div>
         </div>

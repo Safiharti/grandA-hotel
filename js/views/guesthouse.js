@@ -53,7 +53,7 @@ GA.views.guesthouse = {
             <p>Chaque maison d'hôtes peut être privatisée : toutes les chambres, les espaces communs et le jardin sont réservés à votre groupe. Un tarif unique par nuit, petit-déjeuner compris.</p>
           </div>
           <ul class="privatise-houses">
-            ${houses.filter((h) => h.privatisation).map((h) => `<li><a href="#/etablissement/${h.id}"><strong>${h.name}</strong><span>${h.privatisation.guests} pers. · ${h.privatisation.price} € / nuit</span></a></li>`).join("")}
+            ${houses.filter((h) => h.privatisation).map((h) => `<li><a href="#/etablissement/${h.id}"><strong>${h.name}</strong><span>${h.privatisation.guests} pers. · ${GA.money(h.privatisation.price)} / nuit</span></a></li>`).join("")}
           </ul>
         </div>
       </div></section>

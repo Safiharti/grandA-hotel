@@ -58,7 +58,7 @@ GA.views.property = {
                     <ul class="feature-tags">${r.features.map((f) => `<li>${f}</li>`).join("")}</ul>
                   </div>
                   <div class="room-row-price">
-                    <span class="price">${r.price} €<small> / nuit</small></span>
+                    <span class="price">${GA.money(r.price)}<small> / nuit</small></span>
                     <a href="#/contact?etablissement=${p.id}&chambre=${r.id}" class="btn btn-small">Réserver</a>
                   </div>
                 </article>`).join("")}
@@ -72,7 +72,7 @@ GA.views.property = {
                 <ul class="check-list">${p.privatisation.includes.map((i) => `<li>${i}</li>`).join("")}</ul>
               </div>
               <div class="privatise-price">
-                <span class="price">${p.privatisation.price} €<small> / nuit</small></span>
+                <span class="price">${GA.money(p.privatisation.price)}<small> / nuit</small></span>
                 <span class="privatise-min">Jusqu'à ${p.privatisation.guests} pers. · ${p.privatisation.minNights} nuits minimum</span>
                 <a href="#/contact?etablissement=${p.id}&chambre=maison" class="btn">Privatiser la maison</a>
               </div>
@@ -118,14 +118,14 @@ GA.views.property = {
 
         <aside class="booking-card" aria-label="Réserver">
           <span class="booking-label">À partir de</span>
-          <span class="price">${GA.q.priceFrom(p)} € <small>/ nuit</small></span>
+          <span class="price">${GA.money(GA.q.priceFrom(p))} <small>/ nuit</small></span>
           <ul class="booking-facts">
             <li>${p.rooms.length} type${p.rooms.length > 1 ? "s" : ""} de chambre</li>
             <li>${p.policies.cancellation}</li>
             <li>Réponse sous 24 h</li>
           </ul>
           <a href="#/contact?etablissement=${p.id}" class="btn btn-block">Demander une réservation</a>
-          ${p.privatisation ? `<a href="#/contact?etablissement=${p.id}&chambre=maison" class="btn btn-outline btn-block">Privatiser la maison · ${p.privatisation.price} €</a>` : ""}
+          ${p.privatisation ? `<a href="#/contact?etablissement=${p.id}&chambre=maison" class="btn btn-outline btn-block">Privatiser la maison · ${GA.money(p.privatisation.price)}</a>` : ""}
           <a href="tel:+261340000000" class="btn btn-outline btn-block">Appeler</a>
         </aside>
       </div>

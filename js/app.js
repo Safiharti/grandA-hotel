@@ -73,6 +73,8 @@ GA.app = (function () {
       .add("/maison-d-hotes", GA.views.guesthouse) // ancien lien conservé
       .add("/galerie", GA.views.gallery)
       .add("/contact", GA.views.contact)
+      .add("/mentions-legales", GA.views.legal)
+      .add("/confidentialite", GA.views.privacy)
       .start();
   }
 

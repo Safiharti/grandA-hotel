@@ -27,7 +27,7 @@ GA.views.rooms = {
               <select id="roomGuests"><option value="1">1 et +</option><option value="2">2 et +</option><option value="3">3 et +</option><option value="4">4 et +</option><option value="6">6 et +</option></select>
             </label>
             <label class="select-wrap"><span>Budget max.</span>
-              <select id="roomBudget"><option value="">Sans limite</option><option value="80">80 €</option><option value="120">120 €</option><option value="200">200 €</option></select>
+              <select id="roomBudget"><option value="">Sans limite</option><option value="400000">400 000 Ar</option><option value="600000">600 000 Ar</option><option value="1000000">1 000 000 Ar</option></select>
             </label>
           </div>
         </div>

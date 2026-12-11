@@ -37,12 +37,13 @@ GA.views.contact = {
             ${f("guests", "Voyageurs", `<select id="guests" name="guests"></select>`)}
             <div class="estimate" id="estimate" aria-live="polite"></div>
             ${f("message", "Message (facultatif)", `<textarea id="message" name="message" rows="4" placeholder="Occasion particulière, horaire d'arrivée, transfert…"></textarea>`)}
+            <p class="form-note">Vos informations servent uniquement à répondre à votre demande. Voir notre <a href="#/confidentialite">politique de confidentialité</a>.</p>
             <button type="submit" class="btn">Envoyer ma demande</button>
             <div class="form-success" id="formSuccess" role="status"></div>
           </form>
         </div>
         <aside class="contact-info reveal">
-          <div class="info-item"><div class="info-icon">📞</div><div><strong>Centrale de réservation</strong><p><a href="tel:+261341155392">+261 34 11 553 92</a></p></div></div>
+          <div class="info-item"><div class="info-icon">📞</div><div><strong>Centrale de réservation</strong><p><a href="tel:+261340000000">+261 34 00 000 00</a></p></div></div>
           <div class="info-item"><div class="info-icon">✉️</div><div><strong>E-mail</strong><p><a href="mailto:bonjour@grand-a.example">bonjour@grand-a.example</a></p></div></div>
           <div class="info-item"><div class="info-icon">🕒</div><div><strong>Horaires</strong><p>Tous les jours, 7 h – 22 h</p></div></div>
           <div class="info-item"><div class="info-icon">🗺️</div><div><strong>Circuits sur mesure</strong><p>Combinez plusieurs adresses : nous organisons les transferts entre elles.</p></div></div>
@@ -63,8 +64,8 @@ GA.views.contact = {
       const p = GA.q.property(form.property.value);
       form.room.disabled = !p;
       form.room.innerHTML = p
-        ? `<option value="">Pas de préférence</option>` + p.rooms.map((r) => `<option value="${r.id}" ${r.id === selectedRoom ? "selected" : ""}>${r.name} · ${r.price} € (${r.guests} pers.)</option>`).join("") +
-          (p.privatisation ? `<option value="maison" ${selectedRoom === "maison" ? "selected" : ""}>Toute la maison (privatisation) · ${p.privatisation.price} € (${p.privatisation.guests} pers.)</option>` : "")
+        ? `<option value="">Pas de préférence</option>` + p.rooms.map((r) => `<option value="${r.id}" ${r.id === selectedRoom ? "selected" : ""}>${r.name} · ${GA.money(r.price)} (${r.guests} pers.)</option>`).join("") +
+          (p.privatisation ? `<option value="maison" ${selectedRoom === "maison" ? "selected" : ""}>Toute la maison (privatisation) · ${GA.money(p.privatisation.price)} (${p.privatisation.guests} pers.)</option>` : "")
         : `<option value="">Choisissez d'abord un établissement</option>`;
       fillGuests();
     }
@@ -102,10 +103,10 @@ GA.views.contact = {
         estimate.innerHTML = `La privatisation se réserve pour <strong>${s.minNights} nuits minimum</strong>.`;
         estimate.classList.add("is-visible");
       } else if (s && n) {
-        estimate.innerHTML = `Estimation${s.whole ? " pour toute la maison" : ""} : <strong>${n} nuit${n > 1 ? "s" : ""} × ${s.price} € = ${n * s.price} €</strong>`;
+        estimate.innerHTML = `Estimation${s.whole ? " pour toute la maison" : ""} : <strong>${n} nuit${n > 1 ? "s" : ""} × ${GA.money(s.price)} = ${GA.money(n * s.price)}</strong>`;
         estimate.classList.add("is-visible");
       } else if (s && s.whole) {
-        estimate.innerHTML = `Privatisation : <strong>${s.price} € / nuit</strong>, jusqu'à ${s.guests} personnes, ${s.minNights} nuits minimum.`;
+        estimate.innerHTML = `Privatisation : <strong>${GA.money(s.price)} / nuit</strong>, jusqu'à ${s.guests} personnes, ${s.minNights} nuits minimum.`;
         estimate.classList.add("is-visible");
       } else {
         estimate.classList.remove("is-visible");
