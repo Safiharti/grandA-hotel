@@ -41,7 +41,7 @@ GA.views.legal = {
         <p>Pour un établissement réel, cette section indique : raison sociale, forme juridique, adresse du siège, numéros NIF, STAT et RCS, téléphone, e-mail et nom du responsable de la publication.</p>
 
         <h2>Hébergement</h2>
-        <p>[Nom de l'hébergeur], [adresse], [site web de l'hébergeur]. À compléter lors de la mise en ligne.</p>
+        <p>Github</p>
 
         <h2>Contenus fictifs</h2>
         <p>Les établissements, chambres, prix, avis clients, numéros de téléphone et adresses e-mail présentés (hors coordonnées de Grand A) sont inventés pour illustrer le savoir-faire de Grand A. Toute ressemblance avec un établissement existant serait fortuite.</p>
